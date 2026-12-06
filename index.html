@@ -673,12 +673,10 @@ const PROGRAM = {
       {group:"Main Lifts", name:"BB Overhead Press", target:"4 x 8", sets:4, cols:WEIGHT_REPS, category:"compound"},
       {name:"Barbell Row", target:"4 x 8", sets:4, cols:WEIGHT_REPS, category:"compound"},
       {name:"Incline DB Bench Press", target:"8, 8, 8, 12", sets:4, cols:WEIGHT_REPS, category:"compound"},
-      {group:"Accessories", name:"Lat Pulldowns", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory"},
-      {name:"Cable Flys", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory"},
-      {name:"DB Lateral Raises", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory"},
-      {name:"Seated DB Reverse Fly", target:"12, 12, MAX", sets:3, cols:WEIGHT_REPS, category:"accessory"},
-      {group:"Arms", name:"Overhead Cable Triceps Extension", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory"},
-      {name:"Cable Curl", target:"12, 12, MAX", sets:3, cols:WEIGHT_REPS, category:"accessory"},
+      {group:"Superset A: alternate these two", name:"Lat Pulldowns", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory", superset:true, tip:"Go straight into DB Lateral Raises, then rest"},
+      {name:"DB Lateral Raises", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory", superset:true, tip:"Rest after this, then back to Lat Pulldowns"},
+      {group:"Superset B: alternate these two", name:"Overhead Cable Triceps Extension", target:"3 x 12", sets:3, cols:WEIGHT_REPS, category:"accessory", superset:true, tip:"Go straight into Cable Curl, then rest"},
+      {name:"Cable Curl", target:"12, 12, MAX", sets:3, cols:WEIGHT_REPS, category:"accessory", superset:true, tip:"Rest after this, then back to Overhead Triceps Extension"},
     ]
   },
 
@@ -1111,11 +1109,9 @@ const BW_PROGRAM = {
       {group:"Main Lifts", name:"Wall Handstand Push-Up (or Pike progression)", baseSets:4, baseReps:6, unit:"reps"},
       {name:"Table Row (underhand)", baseSets:4, baseReps:10, unit:"reps"},
       {name:"Decline Push-Up (feet elevated)", baseSets:4, baseReps:10, unit:"reps"},
-      {group:"Accessories", name:"Scapular Pull-Up / Towel Lat Pull", baseSets:3, baseReps:12, unit:"reps"},
-      {name:"Wide Push-Up (fly emphasis)", baseSets:3, baseReps:12, unit:"reps"},
+      {group:"Superset A: alternate these two", name:"Scapular Pull-Up / Towel Lat Pull", baseSets:3, baseReps:12, unit:"reps"},
       {name:"Wall Slide Lateral Raise", baseSets:3, baseReps:12, unit:"reps"},
-      {name:"Prone Floor Reverse Fly", baseSets:3, baseReps:12, unit:"reps"},
-      {group:"Arms", name:"Bodyweight Triceps Extension (hands on bench)", baseSets:3, baseReps:10, unit:"reps"},
+      {group:"Superset B: alternate these two", name:"Bodyweight Triceps Extension (hands on bench)", baseSets:3, baseReps:10, unit:"reps"},
       {name:"Towel/Door Curl", baseSets:3, baseReps:10, unit:"reps"},
     ]
   },
@@ -2187,7 +2183,7 @@ function getEffortCue(ex, phaseKey){
   if(ex.category === "compound"){
     return {effort: phaseKey === "power" ? "Stop about 1 rep short of failure" : "Stop 1-2 reps short of failure", rest:"Rest 2-3 min"};
   }
-  return {effort:"Last set: 0-1 reps short of failure", rest:"Rest 1-2 min"};
+  return {effort:"Last set: 0-1 reps short of failure", rest: ex.superset ? "Rest ~90 sec after each pair" : "Rest 1-2 min"};
 }
 
 function buildExerciseBlock(ex, iso, phaseKey, opts = {}){
